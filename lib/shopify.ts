@@ -45,7 +45,6 @@ query Orders($cursor: String, $q: String!) {
       discountCodes
       currentTotalPriceSet { shopMoney { amount } presentmentMoney { amount currencyCode } }
       totalRefundedSet { shopMoney { amount } }
-      billingAddress { countryCodeV2 }
       customAttributes { key value }
       lineItems(first: 5) { nodes { customAttributes { key value } } }
       customerJourneySummary {
@@ -62,7 +61,6 @@ type GqlOrder = {
   displayFinancialStatus: string | null; discountCodes: string[];
   currentTotalPriceSet: { shopMoney: { amount: string }; presentmentMoney: { amount: string; currencyCode: string } };
   totalRefundedSet: { shopMoney: { amount: string } } | null;
-  billingAddress: { countryCodeV2: string | null } | null;
   customAttributes: Attr[];
   lineItems: { nodes: { customAttributes: Attr[] }[] };
   customerJourneySummary: { firstVisit: { utmParameters: Utm | null } | null; lastVisit: { utmParameters: Utm | null } | null } | null;
@@ -86,7 +84,7 @@ function toRow(o: GqlOrder) {
     refunded_usd: Number(o.totalRefundedSet?.shopMoney.amount ?? 0),
     presentment_currency: o.currentTotalPriceSet.presentmentMoney.currencyCode,
     presentment_total: Number(o.currentTotalPriceSet.presentmentMoney.amount),
-    country: o.billingAddress?.countryCodeV2 ?? null,
+    // Country comes from the quiz visit; reading addresses would need level 2 customer data access.
     song_id: songId,
     discount_codes: o.discountCodes,
     utm_source: utm?.source ?? null,
