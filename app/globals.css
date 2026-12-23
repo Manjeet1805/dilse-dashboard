@@ -26,8 +26,27 @@
   --radius: 10px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0f0f11;
+    --surface: #19191c;
+    --ink: #efeff1;
+    --ink-2: #a3a3ac;
+    --ink-3: #7a7a83;
+    --line: #2d2d32;
+    --axis: #47474d;
+    --wash: #232327;
+    --brand: #c2414f;
+    --focus: #e36a77;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --seq-strong: #519ced;
+    --seq-soft: #1d3150;
+    --good: #53c556;
+    --bad: #f07a72;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --page: #0f0f11;
     --surface: #19191c;
@@ -252,3 +271,33 @@ table.data tr:last-child td { border-bottom: 0; }
   .range-note { margin-left: 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- theme switch ---------- */
+.theme-switch { display: inline-flex; background: var(--wash); border-radius: 8px; padding: 2px; gap: 2px; }
+.theme-switch button {
+  display: inline-grid; place-items: center; width: 30px; height: 26px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.theme-switch button:hover { color: var(--ink); }
+.theme-switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), inset 0 0 0 1px var(--line); }
+html.theme-anim, html.theme-anim * { transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease !important; }
+
+/* ---------- tab indicator + page swipe ---------- */
+.nav { position: relative; }
+.nav .indicator {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 8px; z-index: 0;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), width .32s cubic-bezier(.2,.8,.2,1);
+}
+.nav a { position: relative; z-index: 1; }
+.nav a[aria-current="page"] { background: transparent; box-shadow: none; }
+.nav.ready a[aria-current="page"] { background: transparent; }
+.nav:not(.ready) a[aria-current="page"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.swipe { animation: swipe-in .38s cubic-bezier(.2,.8,.2,1) both; }
+.swipe[data-dir="left"] { --from: -28px; }
+.swipe[data-dir="right"] { --from: 28px; }
+@keyframes swipe-in { from { opacity: 0; transform: translateX(var(--from, 0)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .swipe { animation: none; }
+  .nav .indicator { transition: none; }
+}
