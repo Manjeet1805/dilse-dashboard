@@ -349,3 +349,37 @@ html.menu-open { overflow: hidden; }
   .mm, .mm.open { transition: none; }
   .mm nav a, .mm-foot { transition: none; }
 }
+
+/* Song search (Songs page) */
+.ss-form { display: flex; gap: 8px; max-width: 560px; }
+.ss-form input, .ss-resend input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+.ss-form input:focus, .ss-resend input:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.ss-msg { margin: 14px 0 0; font-size: 14px; color: var(--ink-2); }
+.ss-msg.bad, .ss-note.bad { color: var(--bad); }
+.ss-note { font-size: 13px; margin-top: 6px; }
+.ss-note.good { color: var(--good); }
+.ss .table-scroll { margin-top: 10px; }
+.ss-table td { vertical-align: top; }
+.ss-when { white-space: nowrap; color: var(--ink-2); }
+.ss-email { overflow-wrap: anywhere; }
+.ss-meta { font-size: 13px; color: var(--ink-2); }
+.ss-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.ss-actions .btn { padding: 5px 10px; font-size: 13px; text-decoration: none; white-space: nowrap; }
+.ss-resend td { background: var(--wash); }
+.ss-resend form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ss-resend label { font-size: 14px; font-weight: 550; }
+.ss-resend input { max-width: 320px; }
+.ss-hint { flex-basis: 100%; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .ss-form { max-width: none; }
+  .ss-table, .ss-table tbody, .ss-table tr, .ss-table td { display: block; width: 100%; }
+  .ss-table thead { display: none; }
+  .ss-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .ss .ss-table td { border: 0; padding: 2px 0; text-align: left; }
+  .ss-table td.r { text-align: left; }
+  .ss-when { font-size: 13px; }
+  .ss-actions { justify-content: flex-start; margin-top: 8px; }
+  .ss-resend { padding: 12px !important; background: var(--wash); border-radius: 8px; }
+  .ss-resend td { background: none; }
+  .ss-resend input { max-width: none; flex-basis: 100%; }
+}

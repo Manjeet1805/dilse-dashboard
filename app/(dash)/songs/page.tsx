@@ -1,3 +1,4 @@
+import SongSearch from '@/components/SongSearch';
 import RangeFilter from '@/components/RangeFilter';
 import { Kpi } from '@/components/Kpi';
 import { ColumnChart } from '@/components/charts';
@@ -27,6 +28,12 @@ export default async function Songs({ searchParams }: { searchParams: SP }) {
         <Kpi label="Previews ready" value={int(ready)} />
         <Kpi label="Failed" value={`${int(failed)}${failRate != null ? ` (${pct(failRate)})` : ''}`} />
         <Kpi label="Typical wait for the preview" value={duration(medWait)} />
+      </section>
+
+      <section className="panel" aria-labelledby="h-find">
+        <h2 id="h-find">Find a customer’s song</h2>
+        <p className="sub">Search by the email the buyer used in the quiz. You can download the song, open the lyrics card, or send the song email again.</p>
+        <SongSearch />
       </section>
 
       <section className="panel" aria-labelledby="h-made">
